@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/fulldecent/project-template/compare/v1.4.1...v1.5.0) (2026-12-02)
+
+
+### Features
+
+* attest the download URL and the latest manifest ([c1c4ba7](https://github.com/fulldecent/project-template/commit/c1c4ba7dc99806b704f6a7400e5555afafeb0fbc))
+
 ## [1.4.1](https://github.com/fulldecent/project-template/compare/v1.4.0...v1.4.1) (2026-10-31)
 
 
