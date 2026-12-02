@@ -21,6 +21,8 @@ const referenceBundle = process.env.REFERENCE_BUNDLE;
 const repository = process.env.GITHUB_REPOSITORY;
 const ref = process.env.GITHUB_REF;
 const visibility = process.env.REPO_VISIBILITY;
+// Release URLs use the publishing host. On github.com this is https://github.com.
+const serverUrl = (process.env.GITHUB_SERVER_URL || "https://github.com").replace(/\/$/, "");
 
 for (const [name, value] of [
   ["DIST", dist],
@@ -60,7 +62,7 @@ for (const name of (await readdir(dist)).sort()) {
   subjects.push({
     name,
     digest: { sha256 },
-    downloadLocation: `https://github.com/${repository}/releases/download/${tag}/${encodeURIComponent(name)}`,
+    downloadLocation: `${serverUrl}/${repository}/releases/download/${tag}/${encodeURIComponent(name)}`,
   });
 }
 
@@ -82,12 +84,12 @@ const referenceStatement = {
   predicateType: "https://in-toto.io/attestation/reference/v0.1",
   predicate: {
     attester: {
-      id: `https://github.com/${repository}/.github/workflows/release.yml@${ref}`,
+      id: `${serverUrl}/${repository}/.github/workflows/release.yml@${ref}`,
     },
     references: [
       {
         name: "latest-attestation-manifest",
-        downloadLocation: `https://github.com/${repository}/releases/latest/download/${encodeURIComponent(sidecarName)}`,
+        downloadLocation: `${serverUrl}/${repository}/releases/latest/download/${encodeURIComponent(sidecarName)}`,
         mediaType: "application/jsonl",
       },
     ],
@@ -108,8 +110,7 @@ function signingEndpoints(visibility) {
       rekorBaseURL: "https://rekor.sigstore.dev",
     };
   }
-  const server = process.env.GITHUB_SERVER_URL || "https://github.com";
-  let host = new URL(server).hostname;
+  let host = new URL(serverUrl).hostname;
   if (host === "github.com") {
     host = "githubapp.com";
   }
