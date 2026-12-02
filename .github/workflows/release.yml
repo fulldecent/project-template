@@ -128,6 +128,7 @@ jobs:
           SIDECAR_NAME: release.sigstore.jsonl
           VERSION_BUNDLE: ${{ runner.temp }}/version.sigstore.json
           REFERENCE_BUNDLE: ${{ runner.temp }}/reference.sigstore.json
+          REPO_VISIBILITY: ${{ github.event.repository.visibility }}
         run: |
           npm install --prefix "$RUNNER_TEMP/attest-deps" --no-save --no-package-lock \
             @sigstore/sign@3.1.0 \
